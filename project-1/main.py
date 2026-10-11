@@ -14,6 +14,11 @@ def get_homedata():
     return {"message": "hello from home"}
 
 
+@app.get("/home/features")
+def get_home_data():
+    return {"message": "home features"}
+
+
 @app.get("/home/{data}")
 def get_home_data(data):
     return {"message": f"hello from home {data}"}
@@ -39,5 +44,38 @@ def single_user(user: int):
     if user < 0 or user >= len(users_list):
         raise HTTPException(status_code=404, detail="user does not exist")
     return {"user": users_info[user]}
+
+
+
+@app.delete("/user/{user}")
+def single_user(user: int):
+    if user < 0 or user > len(users_list):
+        raise HTTPException(status_code=404, detail="user does not exist")
+    users_list.pop(user-1)
+    return {"user": users_list}
+
+
+# query parameters
+@app.get("/category")
+def category_product(category:str):
+    return {"category name": category}
+
+
+# query parameters
+# url: 8000/product/search?keyword=icecream&limit=10
+@app.get("/product/search")
+def category_search(keyword:str, limit:int):
+    return {"keyword name": keyword, "limit": limit}
+
+
+products = ["keyboard", "macos-15", "macOS-16", "ipad", "visionPro"]
+
+# path parameter and query parameter together
+# url 8000/categoryname/tech/product?product_id=2
+@app.get("/categoryname/{category_id}/product")
+def categoryname_search(category_id:str, product_id:int):
+    product_value = products[product_id:product_id + 1]
+    print(product_value)
+    return {"keyword name": category_id, "product": product_value}
 
 
