@@ -1,7 +1,9 @@
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.schemas.products import ProductCreate, ProductResponse
+from app.dependencies import get_store_name
+from app.dependencies import get_pagination
 
 router = APIRouter(
     prefix= "/products",
@@ -9,22 +11,33 @@ router = APIRouter(
 )
 
 
+@router.get("", )
+def get_products(pagination:dict = Depends(get_pagination)):
+    return  {
+       "name": "macbook",
+       "model": "tech",
+       "skip":  pagination["skip"],
+       "limit":  pagination["limit"]
+}
 
-@router.get("", response_model=ProductResponse)
+
+@router.get("/{prod_id}", response_model=ProductResponse)
 def get_products():
     return  {
        "name": "macbook",
        "model": "tech",
        "price": 400,
-       "quanity": 3
+       "quanity": 3,
+       
 }
 
 
 @router.post("", )
-def create_products(prods:ProductCreate):
+def create_products(prods:ProductCreate, store_name:str = Depends(get_store_name)):
     return {
         "message": "successfully added",
-        "product": prods
+        "product": prods,
+        "store_name":store_name
     }
 
 
