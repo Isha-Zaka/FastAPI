@@ -46,7 +46,6 @@ def single_user(user: int):
     return {"user": users_info[user]}
 
 
-
 @app.delete("/user/{user}")
 def single_user(user: int):
     if user < 0 or user > len(users_list):
@@ -70,6 +69,7 @@ def category_search(keyword:str, limit:int):
 
 products = ["keyboard", "macos-15", "macOS-16", "ipad", "visionPro"]
 
+
 # path parameter and query parameter together
 # url 8000/categoryname/tech/product?product_id=2
 @app.get("/categoryname/{category_id}/product")
@@ -79,3 +79,16 @@ def categoryname_search(category_id:str, product_id:int):
     return {"keyword name": category_id, "product": product_value}
 
 
+# adding default value for query and path params
+# url 8000/categoryproduct/tech/product?limit=12
+# we cannot give path parameters a default value
+@app.get("/categoryproduct/{category_id}/product")
+def category_product(category_id:str, limit: int=10):
+    return {"keyword name": category_id, "products": limit}
+
+
+# optional paramters
+# int | None = None is used for optional
+@app.get("/categoryproduct/product")
+def category_params(keyword: str | None = None):
+    return {"keyword name": f"keyword {keyword}"}
