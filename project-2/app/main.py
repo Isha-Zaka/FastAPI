@@ -1,27 +1,12 @@
 from fastapi import FastAPI
 
-from pydantic import BaseModel
+from app.routers import products, categories, orders
+from app.core.config import settings
 
-app = FastAPI()
-
-
-class productModel(BaseModel):
-    name: str
-    price: int
+app = FastAPI(title=settings.app_name, version=settings.app_version)
 
 
-prods_list = []
 
-
-@app.get("/products", response_model=list[productModel])
-def get_products():
-    return  prods_list
-
-
-@app.post("/products")
-def create_products(prods : productModel):
-    prods_list.append(prods)
-    return {
-        "message": "successfully added",
-        "product": prods
-    }
+app.include_router(products.router, prefix=settings.api_prefix)
+app.include_router(categories.router, prefix=settings.api_prefix)
+app.include_router(orders.router, prefix=settings.api_prefix)
